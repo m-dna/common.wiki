@@ -46,3 +46,9 @@ GCU *-- Input
 GCU *-- Output
 GCU *-- Communication
 ```
+
+# COAL
+# OSAL
+# HAL
+
+# DTO
