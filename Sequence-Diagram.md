@@ -1,23 +1,30 @@
 # UC-01 : 장치정보 수집
 ```mermaid
 sequenceDiagram
-    actor UI
-    participant GCU
-    participant CAM
-    participant GPS
-    participant Servo
+    participant u@{"type" : "control"} as UI
+    participant g as GCU
+    participant c as CAM/IR
+    participant i as IMU/GPS
+    participant s as Servo
     
-    GCU->>+CAM: are you alive?
-    CAM->>-GCU: I'm alive
+    loop Every 1s
+        g->>+c: are you alive?
+        c-->>-g: I'm alive
+    end
 
-    GCU->>+GPS: are you alive?
-    GPS->>-GCU: I'm alive
+    loop Every 1s
+        g->>+i: are you alive?
+        i-->>-g: I'm alive
+    end
 
-    GCU->>+Servo: are you alive?
-    Servo->>-GCU: I'm alive
+    loop Every 1s
+        g->>+s: are you alive?
+        s-->>-g: I'm alive
+    end
 
-    GCU-->>UI: module status : all ok
-
+    loop Every 2s
+        g-->>u: module status : all ok
+    end
 ```
 # UC-02 : 목적지 이동 명령
 # UC-03 : 목표대상 수집
