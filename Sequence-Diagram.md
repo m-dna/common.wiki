@@ -19,3 +19,8 @@ sequenceDiagram
     GCU-->>UI: module status : all ok
 
 ```
+# UC-02 : 목적지 이동 명령
+# UC-03 : 목표대상 수집
+# UC-04 : 대상 리스트에서 목표 설정
+# UC-05 : 타겟으로 종말유도
+
