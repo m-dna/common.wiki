@@ -1,5 +1,5 @@
 # GCU
-```
+```mermaid
 stateDiagram-v2
     [*] --> Init
     Init --> Move
