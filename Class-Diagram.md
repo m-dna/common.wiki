@@ -1,4 +1,4 @@
-# APP ~ Interface
+# APP
 ```mermaid
 classDiagram
 
