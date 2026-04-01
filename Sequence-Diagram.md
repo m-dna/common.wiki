@@ -28,6 +28,8 @@ sequenceDiagram
 ```
 # UC-02 : 목적지 이동 명령
 # UC-03 : 목표대상 수집
+```mermaid
+
 sequenceDiagram
     participant Z as 카메라 Zynq 보드
     participant C as 적외선 카메라
@@ -52,6 +54,8 @@ sequenceDiagram
     Z->>Z: 목표물 중앙과 카메라 픽셀의 위치 오차 계산
     Z->>M: 위치 오차 전송
     
+
+```
 
 # UC-04 : 대상 리스트에서 목표 설정
 # UC-05 : 타겟으로 종말유도
