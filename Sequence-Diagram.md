@@ -11,7 +11,7 @@ sequenceDiagram
         s-->>g: I'm alive
         i-->>g: I'm alive
         a-->>g: I'm alive
-        g-->>u: performance status(else alive)
+        g-->>u: 성능지표 응답(else alive)
     end
 ```
 
