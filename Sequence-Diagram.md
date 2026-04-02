@@ -53,3 +53,29 @@ sequenceDiagram
 ```
 
 # UC-04 : 사용자는 유도조종장치를 재부팅할 수 있다.
+```mermaid
+sequenceDiagram
+    participant u@{"type" : "control"} as UI
+    participant g as GCU
+    participant s as SKR
+    participant i as IMU
+    participant a as ACT
+    
+    u->>+g: 재부팅 명령 전송
+    g-->>-u: 재부팅 명령 응답
+
+    u->>+g: SKR 재부팅 명령 전송
+    g->>+s: 재부팅 명령 전송
+    s-->>-g: 재부팅 명령 응답
+    g-->>-u: SKR 재부팅 명령 응답
+
+    u->>+g: SKR 재부팅 명령 전송
+    g->>+i: 재부팅 명령 전송
+    i-->>-g: 재부팅 명령 응답
+    g-->>-u: SKR 재부팅 명령 응답
+
+    u->>+g: SKR 재부팅 명령 전송
+    g->>+a: 재부팅 명령 전송
+    a-->>-g: 재부팅 명령 응답
+    g-->>-u: SKR 재부팅 명령 응답
+```
