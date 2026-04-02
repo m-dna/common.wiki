@@ -36,7 +36,7 @@ sequenceDiagram
 ```
 
 # UC-03 : 사용자는 유도조종장치로부터 부체계의 상태를 수신받을 수 있다.
-```mermade
+```mermaid
 sequenceDiagram
     participant u@{"type" : "control"} as UI
     participant g as GCU
