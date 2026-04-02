@@ -14,7 +14,7 @@ stateDiagram-v2
     종말유도 --> [*]
 
 ```
-# CAM/IR
+# SKR
 ```mermaid
 stateDiagram-v2
     [*] --> 초기화
@@ -27,6 +27,6 @@ stateDiagram-v2
     탐색 --> 추적
     추적 --> [*]
 ```
-# GPS/INU
-# Servo
+# IMU
+# ACT
 # UI
