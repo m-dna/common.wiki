@@ -1,17 +1,18 @@
 # GCU
 ```mermaid
 stateDiagram-v2
-    [*] --> Init
-    Init --> Move
-    Init --> Crash
-    Move --> Collect
-    Move --> Crash
-    Collect --> LockOn
-    Collect --> Crash
-    LockOn --> Persuit
-    LockOn --> Crash
-    Persuit --> [*]
-    Persuit --> Crash
+    [*] --> 초기화
+    초기화 --> 대기
+    대기 --> 초기화
+    대기 --> 점검
+    점검 --> 대기
+    대기 --> 발사
+    발사 --> 관성유도
+    관성유도 --> 종말유도
+    관성유도 --> 비상폭발
+    종말유도 --> 비상폭발
+    종말유도 --> [*]
+
 ```
 # CAM/IR
 # GPS/INU
