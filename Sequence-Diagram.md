@@ -1,4 +1,4 @@
-# UC-01 : 사용자는 유도조종장치의 통신을 점검할 수 있다.
+# UC-01 : 사용자는 유도조종장치의 성능(통신)을 주기적으로 확인할 수 있다.
 ```mermaid
 sequenceDiagram
     participant u@{"type" : "control"} as UI
@@ -14,7 +14,7 @@ sequenceDiagram
         g-->>u: performance status(else alive)
     end
 ```
-# UC-02 : 사용자는 유도조종장치의 성능을 점검할 수 있다.
+# UC-02 : 사용자는 유도조종장치의 기능을 점검할 수 있다.
 # UC-03 : 목표대상 수집
 ```mermaid
 
