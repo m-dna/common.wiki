@@ -36,6 +36,20 @@ sequenceDiagram
 ```
 
 # UC-03 : 사용자는 유도조종장치로부터 부체계의 상태를 수신받을 수 있다.
-
+```mermade
+sequenceDiagram
+    participant u@{"type" : "control"} as UI
+    participant g as GCU
+    participant s as SKR
+    participant i as IMU
+    participant a as ACT
+    
+    loop Every 1s
+        s-->>g: 상태 전송
+        i-->>g: 상태 전송
+        a-->>g: 상태 전송
+        g-->>u: 상태 전송(부체계 상태 포함)
+    end
+```
 
 # UC-04 : 사용자는 유도조종장치를 재부팅할 수 있다.
