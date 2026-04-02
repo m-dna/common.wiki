@@ -32,6 +32,7 @@ stateDiagram-v2
 # IMU
 ```mermaid
 stateDiagram-v2
+    direction LR
     [*] --> 초기화
     초기화 --> 대기
     대기 --> 초기화
