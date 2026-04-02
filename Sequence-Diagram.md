@@ -11,10 +11,10 @@ sequenceDiagram
         s-->>g: I'm alive
         i-->>g: I'm alive
         a-->>g: I'm alive
-        g-->>u: I'm alive(else alive)
+        g-->>u: performance status(else alive)
     end
 ```
-# UC-02 : 목적지 이동 명령
+# UC-02 : 사용자는 유도조종장치의 성능을 점검할 수 있다.
 # UC-03 : 목표대상 수집
 ```mermaid
 
