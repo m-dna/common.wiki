@@ -1,29 +1,17 @@
-# UC-01 : 장치정보 수집
+# UC-01 : 사용자는 유도조종장치의 통신을 점검할 수 있다.
 ```mermaid
 sequenceDiagram
     participant u@{"type" : "control"} as UI
     participant g as GCU
-    participant c as CAM/IR
-    participant i as IMU/GPS
-    participant s as Servo
+    participant s as SKR
+    participant i as IMU
+    participant a as ACT
     
     loop Every 1s
-        g->>+c: are you alive?
-        c-->>-g: I'm alive
-    end
-
-    loop Every 1s
-        g->>+i: are you alive?
-        i-->>-g: I'm alive
-    end
-
-    loop Every 1s
-        g->>+s: are you alive?
-        s-->>-g: I'm alive
-    end
-
-    loop Every 2s
-        g-->>u: module status : all ok
+        s-->>g: I'm alive
+        i-->>g: I'm alive
+        a-->>g: I'm alive
+        g-->>u: I'm alive(else alive)
     end
 ```
 # UC-02 : 목적지 이동 명령
