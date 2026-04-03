@@ -1,4 +1,4 @@
-# UC-01 : 사용자는 유도조종장치의 성능(통신)과 상태를 주기적으로 확인할 수 있다.
+# UC-01 : 사용자는 부체계의 성능(통신)과 정보를 주기적으로 확인할 수 있다.
 ```mermaid
 sequenceDiagram
     participant u@{"type" : "control"} as UI
@@ -8,10 +8,10 @@ sequenceDiagram
     participant a as ACT
     
     loop Every 1s
-        s-->>g: 성능+상태응답
-        i-->>g: 성능+상태응답
-        a-->>g: 성능+상태응답
-        g-->>u: 전체 부체계 성능+상태지표 응답
+        s-->>g: 현재상태+정보 응답
+        i-->>g: 현재상태+정보 응답
+        a-->>g: 현재상태+정보 응답
+        g-->>u: 전체 부체계 상태+정보 응답
     end
 
 ```
