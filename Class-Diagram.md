@@ -38,6 +38,65 @@ classDiagram
 ```
 
 ## ACT
+```meramid
+classDiagram
+    namespace c {
+        class send_status_task{
+            get_enum()
+            run()
+            step()
+        }
+        class check_function_task{
+            get_enum()
+            run()
+            step()
+        }
+    }
+
+    class service{
+      comm::communication* comm
+      hal::hardware* hardware
+      check_act_info()
+      send_act_info()
+      
+
+            
+    }
+
+      class service2{
+      comm::communication* comm
+      hal::hardware* hardware
+      
+      check_act_info()
+      send_theta()
+      reboot()
+      
+    }
+
+    namespace comm {
+        class communication{
+            <<interface>>
+        init()
+        send()
+        receive()
+        }
+    }
+
+    namespace hal {
+        class hardware{
+            <<interface>>
+        read()
+        write()
+        }
+    }
+    
+    service2 <-- check_function_task
+    communication --* service
+    hardware --* service
+    service <-- send_status_task
+    hardware --* service2
+    communication --* service2
+```
 ## GCU
 ```mermaid
 classDiagram
