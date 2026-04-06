@@ -357,6 +357,16 @@ classDiagram
 ```
 # FSM(상태모델)
 ## ACT
+```mermaid
+classDiagram
+    class act_status{
+        init
+        IDLE
+        check
+        control
+        fail
+    }
+```
 ## GCU
 ## IMU
 ```mermaid
