@@ -375,7 +375,6 @@ classDiagram
         wait
         check
         launch
-        Ins
         inertial_guidance
         terminal_guidance
         Airburst
