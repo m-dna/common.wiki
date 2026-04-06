@@ -4,7 +4,7 @@ sequenceDiagram
     participant u@{"type" : "control"} as UI
     participant g as GCU
     participant s as SKR
-    participant i as IMU
+    participant i as INS
     participant a as ACT
     
     loop Every 1s
@@ -22,7 +22,7 @@ sequenceDiagram
     participant u@{"type" : "control"} as UI
     participant g as GCU
     participant s as SKR
-    participant i as IMU
+    participant i as INS
     participant a as ACT
     
     u->>+g: 기능점검 명령
@@ -65,7 +65,7 @@ sequenceDiagram
     participant u@{"type" : "control"} as UI
     participant g as GCU
     participant s as SKR
-    participant i as IMU
+    participant i as INS
     participant a as ACT
     
     u->>+g: 재부팅 명령 전송
@@ -76,10 +76,10 @@ sequenceDiagram
     s-->>-g: 재부팅 명령 응답
     g-->>-u: SKR 재부팅 명령 응답
 
-    u->>+g: IMU 재부팅 명령 전송
+    u->>+g: INS 재부팅 명령 전송
     g->>+i: 재부팅 명령 전송
     i-->>-g: 재부팅 명령 응답
-    g-->>-u: IMU 재부팅 명령 응답
+    g-->>-u: INS 재부팅 명령 응답
 
     u->>+g: ACT 재부팅 명령 전송
     g->>+a: 재부팅 명령 전송
