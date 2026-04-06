@@ -13,25 +13,25 @@ classDiagram
     }
 
     namespace comm {
-    class i_comm{
-        <<interface>>
-      init()
-      send()
-      receive()
-    }
+        class i_comm{
+            <<interface>>
+        init()
+        send()
+        receive()
+        }
     }
 
     namespace hal {
-    class i_hardware{
-        <<interface>>
-      read()
-      write()
-    }
+        class i_hardware{
+            <<interface>>
+        read()
+        write()
+        }
     }
     
-    i_comm <|-- service
-    i_hardware <|-- service
-    service <|-- ctask
+    i_comm *-- service
+    i_hardware *-- service
+    service <-- ctask
 ```
 
 # ACT
