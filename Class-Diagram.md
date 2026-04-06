@@ -9,13 +9,13 @@ classDiagram
     }
 
     class service{
-      comm::i_comm* comm
-      hal::i_hardware* hardware
+      comm::comm* comm
+      hal::hardware* hardware
       serve()
     }
 
     namespace comm {
-        class i_comm{
+        class comm{
             <<interface>>
         init()
         send()
@@ -24,15 +24,15 @@ classDiagram
     }
 
     namespace hal {
-        class i_hardware{
+        class hardware{
             <<interface>>
         read()
         write()
         }
     }
     
-    i_comm *-- service
-    i_hardware *-- service
+    comm --* service
+    hardware --* service
     service <-- task
 ```
 
