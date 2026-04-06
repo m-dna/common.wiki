@@ -359,6 +359,17 @@ classDiagram
 ## ACT
 ## GCU
 ## IMU
+```mermaid
+classDiagram
+
+    class ins_status{
+      init
+      ready
+      check
+      measurement
+      error
+    }
+```
 ## SKR
 ```mermaid
 classDiagram
