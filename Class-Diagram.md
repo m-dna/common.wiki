@@ -152,6 +152,73 @@ classDiagram
     service <-- telemetry_task
 ```
 ## IMU
+classDiagram
+    namespace c {
+        class get_status_task{
+            run()
+            step()        
+        }
+    }
+
+
+
+    class get_status_task_service{
+      hal::zynQ* zynQ
+      serve()
+    }
+    namespace hal {
+        class zynQ{
+            <<interface>>
+        read()
+        write()
+        reset()
+        }
+    }
+    zynQ *-- get_status_task_service
+    get_status_task_service <-- get_status_task
+
+    namespace c {
+        class get_imu_task{
+            run()
+            step()        
+        }
+    }
+    class get_imu_task_service{
+      hal::imu* imu
+      serve()
+    }
+    namespace hal {
+        class imu{
+            <<interface>>
+        read()
+        write()
+        }
+    }    
+    imu *-- get_imu_task_service
+    get_imu_task_service <-- get_imu_task
+
+    namespace c {
+        class send_imu_task{
+            run()
+            step()        
+        }
+    }
+    class send_imu_task_service{
+      comm::communication* comm
+      hal::imu* imu
+      serve()
+    }
+
+    namespace comm {
+        class communication{
+            <<interface>>
+        init()
+        send()
+        receive()
+        }
+    }
+    communication *-- send_imu_task_service
+    send_imu_task_service <-- send_imu_task
 ## SKR
 ```mermaid
 
