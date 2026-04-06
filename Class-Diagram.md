@@ -1,5 +1,4 @@
-# APP
-- 공통 모듈 구조
+# APP(모듈 기본구조)
 ```mermaid
 classDiagram
     namespace c {
@@ -356,14 +355,13 @@ classDiagram
     comm_hardware --* comm_core_service
     comm_core_service <-- comm_core_task
 ```
-# FSM
+# FSM(상태모델)
 ## ACT
 ## GCU
 ## IMU
 ## SKR
 
-# ICD(DTO)
-- 전송 데이터 형식
+# ICD(전송 데이터 형식)
 ## common
 ```mermaid
 classDiagram
