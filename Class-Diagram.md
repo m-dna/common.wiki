@@ -152,6 +152,7 @@ classDiagram
     service <-- telemetry_task
 ```
 ## IMU
+```mermaid
 classDiagram
     namespace c {
         class get_status_task{
@@ -219,6 +220,7 @@ classDiagram
     }
     communication *-- send_imu_task_service
     send_imu_task_service <-- send_imu_task
+```
 ## SKR
 ```mermaid
 classDiagram
