@@ -38,7 +38,7 @@ classDiagram
 ```
 
 ## ACT
-```meramid
+```mermaid
 classDiagram
     namespace c {
         class send_status_task{
