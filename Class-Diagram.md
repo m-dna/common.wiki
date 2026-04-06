@@ -361,7 +361,7 @@ classDiagram
 classDiagram
     class act_status{
         init
-        IDLE
+        ready
         check
         control
         fail
