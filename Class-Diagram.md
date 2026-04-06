@@ -360,24 +360,24 @@ classDiagram
 ```mermaid
 classDiagram
     class act_status{
-        init
-        ready
-        check
-        control
-        fail
+        INIT:초기화
+        READY:대기
+        CHECK:점검
+        CONTROL:제어
+        ERROR:오류
     }
 ```
 ## GCU
 ```mermaid
 classDiagram
     class gcu_status{
-        init
-        wait
-        check
-        launch
-        inertial_guidance
-        terminal_guidance
-        Airburst
+        INIT:초기화
+        READY:대기
+        CHECK:점검
+        LAUNCH:발사
+        INERTIAL_GUIDANCE:관성유도
+        TERMINAL_GUIDANCE:종말유도
+        AIRBURST:비상폭발
     }
 
 ```
@@ -386,11 +386,11 @@ classDiagram
 classDiagram
 
     class ins_status{
-      init
-      ready
-      check
-      measurement
-      error
+      INIT:초기화
+      READY:대기
+      CHECK:점검
+      MEASUREMENT:측정
+      ERROR:오류
     }
 ```
 ## SKR
