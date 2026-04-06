@@ -1,50 +1,37 @@
 # APP
 ```mermaid
 classDiagram
-
-    namespace HAL {
-        class Input {
-            <<interface>>
-            +read()
-        }
-        class Output {
-            <<interface>>
-            +write()
-        }
+    class ctask{
+        run()
+        step()        
     }
 
-    namespace APP {
-        class GCU{}
-        class CAM_IR{}
-        class GPS_INU{}
-        class Servo{}
+    class service{
+      comm::i_comm* comm
+      hal::i_hardware* hardware
+      serve()
     }
 
-    namespace OSAL {
-        class Timer {
-            <<interface>>
-            +delay_ms()
-        }
-        class Queue {
-            <<interface>>
-            +push()
-            +pull()
-        }
+    namespace comm {
+    class i_comm{
+        <<interface>>
+      init()
+      send()
+      receive()
+    }
     }
 
-    namespace COAL {
-        class Communication{
-            <<interface>>
-            +send()
-            +receive()
-        }
+    namespace hal {
+    class i_hardware{
+        <<interface>>
+      read()
+      write()
     }
-
-GCU *-- Timer
-GCU *-- Queue
-GCU *-- Input
-GCU *-- Output
-GCU *-- Communication
+    }
+    
+    i_comm <|-- service
+    i_hardware <|-- service
+    service <|-- ctask
 ```
 
 # ACT
