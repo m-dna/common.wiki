@@ -368,6 +368,20 @@ classDiagram
     }
 ```
 ## GCU
+```mermaid
+classDiagram
+    class gcu_status{
+        init
+        wait
+        check
+        launch
+        Ins
+        inertial_guidance
+        terminal_guidance
+        Airburst
+    }
+
+```
 ## IMU
 ```mermaid
 classDiagram
