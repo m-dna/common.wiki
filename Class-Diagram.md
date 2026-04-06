@@ -138,11 +138,6 @@ classDiagram
     }
 
     namespace hal {
-        class hardware{
-            <<interface>>
-        read()
-        write()
-        }
     }
     
     communication --* service
