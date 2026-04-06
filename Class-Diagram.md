@@ -47,9 +47,10 @@ GCU *-- Output
 GCU *-- Communication
 ```
 
-# COAL
-# OSAL
-# HAL
+# ACT
+# GCU
+# IMU
+# SKR
 
 # DTO
 ## common
