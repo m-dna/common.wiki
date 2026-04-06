@@ -150,7 +150,7 @@ classDiagram
     service <-- command_task
     service <-- telemetry_task
 ```
-## IMU
+## INS
 ```mermaid
 classDiagram
     namespace c {
@@ -381,7 +381,7 @@ classDiagram
     }
 
 ```
-## IMU
+## INS
 ```mermaid
 classDiagram
 
