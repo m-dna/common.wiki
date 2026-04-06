@@ -105,6 +105,19 @@ classDiagram
 ## IMU
 ```mermaid
 classDiagram
+    class imu_data {
+        int16_t message_id
+        int32_t latitude
+        int32_t longitude
+        int32_t altitude
+        int16_t yaw
+        int16_t pitch
+        int16_t roll
+    }
+    class position_res {
+        uint16_t message_id 
+        imu_data data        
+    }
 ```
 ## SKR
 ```mermaid
