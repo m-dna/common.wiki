@@ -221,26 +221,48 @@ classDiagram
     send_imu_task_service <-- send_imu_task
 ## SKR
 ```mermaid
-
 classDiagram
     namespace c {
         class status_task {
-            serve_status() %% 1000ms 주기 실행
+            +serve_status()
         }
         class check_task {
-            serve_check()  %% 명령 수신 시 실행
+            +serve_check()
         }
         class reboot_task {
-            serve_reboot() %% 인터럽트 수신 시 실행
+            +serve_reboot()
         }
     }
 
-    class skr_service {
-        -comm::i_comm* comm
-        -hal::i_hardware* hardware
-        +serve_status()
-        +serve_check()
-        +serve_reboot()
+    namespace services {
+        class skr_status_service {
+            -comm::i_comm* comm
+            -hal::i_hardware* hardware
+            +serve_status()
+            %% HAL의 read() 결과를 가공하는 서비스 내부 메서드
+            -get_mcu_voltage()
+            -get_cpu_temp()
+            -get_cpu_usage()
+            -get_ram_usage()
+            -get_heap_usage()
+        }
+
+        class skr_check_service {
+            -comm::i_comm* comm
+            -hal::i_hardware* hardware
+            +serve_check()
+            %% HAL에서 받은 Raw 데이터를 직접 계산
+            -get_ir_data()
+            -calculate_dist()
+        }
+
+        class skr_reboot_service {
+            -comm::i_comm* comm
+            -hal::i_hardware* hardware
+            +serve_reboot()
+            %% HAL의 write()를 이용한 리셋 제어
+            -system_reset()
+        }
     }
 
     namespace comm {
@@ -254,26 +276,26 @@ classDiagram
     namespace hal {
         class i_hardware {
             <<interface>>
-            +get_mcu_voltage()
-            +get_cpu_temp()
-            +get_cpu_usage()
-            +get_ram_usage()
-            +get_heap_usage()
-            
-            +get_ir_data()
-            +calculate_dist()
-            +system_reset()
+            %% 하드웨어는 오직 읽고 쓰기만 수행
+            +read()
+            +write()
         }
     }
 
     %% 관계 설정 (합성)
-    i_comm --* skr_service
-    i_hardware --* skr_service
+    i_comm --* skr_status_service
+    i_hardware --* skr_status_service
+    
+    i_comm --* skr_check_service
+    i_hardware --* skr_check_service
+
+    i_comm --* skr_reboot_service
+    i_hardware --* skr_reboot_service
     
     %% 관계 설정 (의존)
-    skr_service <-- status_task
-    skr_service <-- check_task
-    skr_service <-- reboot_task
+    skr_status_service <-- status_task
+    skr_check_service <-- check_task
+    skr_reboot_service <-- reboot_task
 ```
 ## COMM
 
