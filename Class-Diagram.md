@@ -101,6 +101,29 @@ classDiagram
 ## GCU
 ```mermaid
 classDiagram
+    class full_system_info{
+      uint16_t message_id
+      gcu_status gcu_status
+      common_parameter common_parameter
+      act_info act_info
+      imu_info imu_info
+      skr_info skr_info
+    }
+    class target_distance_req{
+        uint16_t message_id
+    }
+    class position_req{
+        uint16_t message_id
+    }
+
+    class feature_inspect_finish_command{
+        uint16_t message_id
+    }
+    class feature_inspect_result{
+        uint16_t message_id
+        uint32_t count
+
+    }
 ```
 ## IMU
 ```mermaid
