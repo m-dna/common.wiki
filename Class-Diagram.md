@@ -77,6 +77,25 @@ classDiagram
 ## ACT
 ```mermaid
 classDiagram
+   class act_info{
+    uint16_t message_id
+    uint8_t act_status
+    int32_t AMotor_theta
+    int32_t AMotor_omega
+    int32_t BMotor_theta
+    int32_t BMotor_omega
+    
+   }
+
+   class pin_control_res{
+    uint16_t message_id
+   }
+
+   class pin_control_req{
+    uint16_t message_id
+    int32_t AMotor_theta
+    int32_t BMotor_theta
+   }
 ```
 
 ## GCU
@@ -90,6 +109,14 @@ classDiagram
 ## SKR
 ```mermaid
 classDiagram
+    SKR_info          
+    SRK_info : uint16_t message_id
+    SRK_info : skr_status status
+    SRK_info : common-parameter com_param    
+    
+    SRK_dist
+    SRK_dist : uint16_t message_id
+    SRK_dist : int16_t srk_dist
 ```
 ## UI
 ```mermaid
