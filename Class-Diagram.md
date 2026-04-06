@@ -76,23 +76,24 @@ classDiagram
 
 ## ACT
 ```mermaid
-
+classDiagram
 ```
 
 ## GCU
 ```mermaid
-
+classDiagram
 ```
 ## IMU
 ```mermaid
-
+classDiagram
 ```
 ## SKR
 ```mermaid
-
+classDiagram
 ```
 ## UI
 ```mermaid
+classDiagram
     class feature_inspect_command {
         uint16_t message_id
         uint32_t loop_count
