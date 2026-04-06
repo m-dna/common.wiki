@@ -69,11 +69,6 @@ classDiagram
         uint16_t message_id
     }
 
-    class reboot_command {
-        uint16_t message_id
-        subsystem target
-    }
-
     class feature_inspect_finish_command{
         uint16_t message_id
     }
@@ -81,6 +76,11 @@ classDiagram
     class feature_inspect_result{
         uint16_t message_id
         uint32_t count
+    }
+
+    class reboot_command {
+        uint16_t message_id
+        subsystem target
     }
 ```
 
