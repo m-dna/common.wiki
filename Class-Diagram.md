@@ -43,7 +43,14 @@ classDiagram
 ## SKR
 ## COMM
 
-# DTO
+# FSM
+## ACT
+## GCU
+## IMU
+## SKR
+
+# ICD(DTO)
+- 전송 데이터 형식
 ## common
 ```mermaid
 classDiagram
