@@ -40,37 +40,55 @@ classDiagram
 ```mermaid
 classDiagram
     namespace c {
-        class send_status_task{
-            get_enum()
+        class get_status_task{
+            run()
+            step()        
+        }
+        class get_servor_task{
+            run()
+            step()        
+        }
+        class send_servor_task{
             run()
             step()
         }
-        class check_function_task{
-            get_enum()
-            run()
-            step()
+    }
+
+    class get_status_task_service{
+      hal::zynQ* zynQ
+      serve()
+    }
+
+    class get_servor_task_service{
+        hal::servor* servor
+        serve()
+    }
+
+    class send_servor_task_service{
+        comm::communication* comm
+        hall::servor* servor    
+        serve()
+    }
+    
+    get_status_task_service <-- get_status_task
+    get_servor_task_service <-- get_servor_task
+    send_servor_task_service <-- send_servor_task
+
+    namespace hal {
+        class zynQ{
+            <<interface>>
+        read()
+        write()
+        reset()
+        }
+
+         class servor{
+            <<interface>>
+        read()
+        write()
         }
     }
-
-    class service{
-      comm::communication* comm
-      hal::hardware* hardware
-      check_act_info()
-      send_act_info()
-      
-
-            
-    }
-
-      class service2{
-      comm::communication* comm
-      hal::hardware* hardware
-      
-      check_act_info()
-      send_theta()
-      reboot()
-      
-    }
+  
 
     namespace comm {
         class communication{
@@ -80,21 +98,12 @@ classDiagram
         receive()
         }
     }
-
-    namespace hal {
-        class hardware{
-            <<interface>>
-        read()
-        write()
-        }
-    }
+    communication --* send_servor_task_service
+    zynQ --* get_status_task_service
     
-    service2 <-- check_function_task
-    communication --* service
-    hardware --* service
-    service <-- send_status_task
-    hardware --* service2
-    communication --* service2
+    servor --* get_servor_task_service
+    servor --* send_servor_task_service    
+
 ```
 ## GCU
 ```mermaid
