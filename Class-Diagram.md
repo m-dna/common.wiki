@@ -154,13 +154,14 @@ classDiagram
 ```mermaid
 classDiagram
     namespace c {
-        class get_status_task{
+        class status_task{
             run()
             step()        
         }
     }
 
-    class get_status_task_service{
+    class status_task_service{
+      comm::communication* comm
       hal::zynQ* zynQ
       serve()
     }
@@ -175,9 +176,9 @@ classDiagram
         }
     }
     
-
-    zynQ --* get_status_task_service
-    get_status_task_service <-- get_status_task
+    communication --* status_task_service
+    zynQ --* status_task_service
+    status_task_service <-- status_task
 
 
 
@@ -209,20 +210,7 @@ classDiagram
     imu --* get_imu_task_service
     get_imu_task_service <-- get_imu_task
 
-    namespace c {
-        class send_status_task{
-            run()
-            step()        
-        }
-    }
-
-    class send_status_task_service{
-      comm::communication* comm
-      serve()
-    }
-
-    communication --* send_status_task_service
-    send_status_task_service <-- send_status_task
+    
 
 
 
@@ -250,6 +238,9 @@ classDiagram
 
     communication --* send_imu_task_service
     send_imu_task_service <-- send_imu_task
+    
+
+   
 ```
 ## SKR
 ```mermaid
