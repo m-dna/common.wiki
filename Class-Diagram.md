@@ -300,7 +300,62 @@ classDiagram
     skr_reboot_service <-- reboot_task
 ```
 ## COMM
+```mermaid
+classDiagram
+    namespace c {
+        class all_othe_task{
+            run()
+            stop()   
+            init()     
+        }
 
+        class comm_core_task{
+            run()
+            stop()
+            init()        
+        }
+
+    }
+
+    class all_other_service{
+      comm::communication* comm
+      hal::hardware* hardware
+      serve()
+    }
+
+    namespace comm {
+        class communication{
+            <<interface>>
+            setup()
+            send()
+            receive()
+        }
+    }
+
+    namespace hal {
+        class all_other_hardware{
+            <<interface>>
+            read()
+            write()
+        }
+        class comm_hardware{
+            <<interface>>
+                read()
+            write()
+        }
+    }
+    
+    communication --* all_other_service
+    all_other_hardware --* all_other_service
+    all_other_service <-- all_othe_task
+
+    class comm_core_service{
+      hal::hardware* hardware
+      serve()
+    }
+    comm_hardware --* comm_core_service
+    comm_core_service <-- comm_core_task
+```
 # FSM
 ## ACT
 ## GCU
