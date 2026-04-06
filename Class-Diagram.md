@@ -137,6 +137,14 @@ classDiagram
         int16_t pitch
         int16_t roll
     }
+    class imu_info {
+        uint16_t message_id  
+        imu_status status    
+        imu_data data        
+    }
+    class position_req {
+        uint16_t message_id 
+    }
     class position_res {
         uint16_t message_id 
         imu_data data        
