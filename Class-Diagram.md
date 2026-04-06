@@ -9,13 +9,13 @@ classDiagram
     }
 
     class service{
-      comm::comm* comm
+      comm::communication* comm
       hal::hardware* hardware
       serve()
     }
 
     namespace comm {
-        class comm{
+        class communication{
             <<interface>>
         init()
         send()
@@ -31,7 +31,7 @@ classDiagram
         }
     }
     
-    comm --* service
+    communication --* service
     hardware --* service
     service <-- task
 ```
