@@ -125,6 +125,16 @@ classDiagram
     class position_req{
         uint16_t message_id
     }
+    class feature_inspect_result{
+        uint16_t message_id
+   	target_distance_req target_distance_req
+	position_res position_res
+	pin_control_req pin_control_req
+	uint32_t algorithm_time
+	uint32_t act_comm_time
+	uint32_t imu_comm_time
+	uint32_t skr_comm_time
+    }
 ```
 ## IMU
 ```mermaid
