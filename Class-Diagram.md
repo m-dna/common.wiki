@@ -39,6 +39,59 @@ classDiagram
 
 ## ACT
 ## GCU
+```mermaid
+classDiagram
+    namespace c {
+        class status_task{
+            부체계 괜찮은지 확인
+            run()
+            step()        
+        }
+        class command_task{
+            명령 처리
+            run()
+            step()        
+        }
+        class telemetry_task{
+            ui에 보고
+            run()
+            step()        
+        }
+    }
+
+    class service{
+      comm::communication* ui_comm
+      comm::communication* subsystem_comm
+      hal::hardware* hardware
+      reboot_gcu()
+      reboot_subsystem()
+      function_check()
+      send_status()
+    }
+
+    namespace comm {
+        class communication{
+            <<interface>>
+        init()
+        send()
+        receive()
+        }
+    }
+
+    namespace hal {
+        class hardware{
+            <<interface>>
+        read()
+        write()
+        }
+    }
+    
+    communication --* service
+    hardware --* service
+    service <-- status_task
+    service <-- command_task
+    service <-- telemetry_task
+```
 ## IMU
 ## SKR
 ## COMM
