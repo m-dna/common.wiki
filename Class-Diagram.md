@@ -40,6 +40,7 @@ classDiagram
 # GCU
 # IMU
 # SKR
+# COMM
 
 # DTO
 ## common
