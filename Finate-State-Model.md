@@ -33,7 +33,7 @@ stateDiagram-v2
     고장 --> [*]
     추적 --> [*]
 ```
-# IMU
+# INS
 ```mermaid
 stateDiagram-v2
     direction LR
