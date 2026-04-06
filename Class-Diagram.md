@@ -80,10 +80,10 @@ classDiagram
    class act_info{
     uint16_t message_id
     uint8_t act_status
-    int32_t AMotor_theta
-    int32_t AMotor_omega
-    int32_t BMotor_theta
-    int32_t BMotor_omega
+    int32_t a_motor_theta
+    int32_t a_motor_omega
+    int32_t b_motor_theta
+    int32_t b_motor_omega
     
    }
 
@@ -93,8 +93,8 @@ classDiagram
 
    class pin_control_req{
     uint16_t message_id
-    int32_t AMotor_theta
-    int32_t BMotor_theta
+    int32_t a_motor_theta
+    int32_t b_motor_theta
    }
 ```
 
