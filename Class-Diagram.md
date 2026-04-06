@@ -493,7 +493,7 @@ classDiagram
 	uint32_t skr_comm_time
     }
 ```
-## IMU
+## INS
 ```mermaid
 classDiagram
     class imu_data {
