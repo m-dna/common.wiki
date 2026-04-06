@@ -360,6 +360,20 @@ classDiagram
 ## GCU
 ## IMU
 ## SKR
+```mermaid
+classDiagram
+    class skr_status {
+    
+        INIT          : 초기화
+        STANDBY       : 대기
+        CHECK         : 점검
+        SEARCH_READY  : 탐색대기
+        SEARCH        : 탐색
+        TRACK         : 추적
+        FAULT         : 고장
+    }
+```
+
 
 # ICD(전송 데이터 형식)
 ## common
