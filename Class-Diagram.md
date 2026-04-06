@@ -1,7 +1,6 @@
 # APP
 ```mermaid
 classDiagram
-classDiagram
     namespace c {
         class task{
             run()
