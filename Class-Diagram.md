@@ -1,9 +1,12 @@
 # APP
 ```mermaid
 classDiagram
-    class ctask{
-        run()
-        step()        
+classDiagram
+    namespace c {
+        class task{
+            run()
+            step()        
+        }
     }
 
     class service{
@@ -31,7 +34,7 @@ classDiagram
     
     i_comm *-- service
     i_hardware *-- service
-    service <-- ctask
+    service <-- task
 ```
 
 # ACT
