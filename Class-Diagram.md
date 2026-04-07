@@ -553,13 +553,13 @@ classDiagram
 ```mermaid
 classDiagram
     SKR_info          
-    SRK_info : uint16_t message_id
-    SRK_info : skr_status status
-    SRK_info : common-parameter com_param    
+    SKR_info : uint16_t message_id
+    SKR_info : skr_status status
+    SKR_info : common-parameter com_param    
     
-    SRK_dist
-    SRK_dist : uint16_t message_id
-    SRK_dist : int16_t srk_dist
+    SKR_dist
+    SKR_dist : uint16_t message_id
+    SKR_dist : int16_t srk_dist
 ```
 ## UI
 ```mermaid
