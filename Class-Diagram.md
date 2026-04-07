@@ -527,7 +527,7 @@ classDiagram
 ## INS
 ```mermaid
 classDiagram
-    class imu_data {
+    class ins_data {
         int16_t message_id
         int32_t latitude
         int32_t longitude
@@ -536,10 +536,10 @@ classDiagram
         int16_t pitch
         int16_t roll
     }
-    class imu_info {
+    class ins_info {
         uint16_t message_id  
-        imu_status status    
-        imu_data data        
+        ins_status status    
+        ins_data data        
     }
     class position_req {
         uint16_t message_id 
