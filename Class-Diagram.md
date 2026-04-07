@@ -507,7 +507,7 @@ classDiagram
     class position_req{
         uint16_t message_id
     }
-    class feature_inspect_result{
+    class one_test_result{
         uint16_t message_id
    	target_distance_req target_distance_req
 	position_res position_res
