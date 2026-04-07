@@ -110,39 +110,44 @@ classDiagram
 classDiagram
     namespace c {
         class status_task{
-            부체계 괜찮은지 확인
+            부체계 상태 수신 및 UI 전달
             run()
             step()        
         }
-        class command_task{
-            명령 처리
+        class inspect_task{
+            기능 점검 시퀀스 관리
             run()
             step()        
         }
-        class telemetry_task{
-            ui에 보고
+        class reboot_task{
+            재부팅 명령 처리
             run()
             step()        
         }
     }
 
     class status_service{
-      comm::communication* subsystem_comm
+      comm::communication* comm
       serve()
-      function_check()
+      collect_status()
+      send_to_ui()
     }
 
-    class command_service{
-      comm::communication* subsystem_comm
+    class inspect_service{
+      comm::communication* comm
+      serve()
+      send_ready_command()
+      request_data()
+      collect_result()
+      send_result_to_ui()
+      send_finish_command()
+    }
+
+    class reboot_service{
+      comm::communication* comm
       serve()
       reboot_gcu()
       reboot_subsystem()
-    }
-
-    class telemetry_service{
-      comm::communication* ui_comm
-      serve()
-      send_status()
     }
 
     namespace comm {
@@ -155,11 +160,11 @@ classDiagram
     }
 
     communication --* status_service
-    communication --* command_service
-    communication --* telemetry_service
+    communication --* inspect_service
+    communication --* reboot_service
     status_service <-- status_task
-    command_service <-- command_task
-    telemetry_service <-- telemetry_task
+    inspect_service <-- inspect_task
+    reboot_service <-- reboot_task
 ```
 ## INS
 ```mermaid
