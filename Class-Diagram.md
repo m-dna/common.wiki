@@ -552,14 +552,14 @@ classDiagram
 ## SKR
 ```mermaid
 classDiagram
-    SKR_info          
-    SKR_info : uint16_t message_id
-    SKR_info : skr_status status
-    SKR_info : common-parameter com_param    
+    skr_info          
+    skr_info : uint16_t message_id
+    skr_info : skr_status status
+    skr_info : common-parameter com_param    
     
-    SKR_dist
-    SKR_dist : uint16_t message_id
-    SKR_dist : int16_t srk_dist
+    skr_dist
+    skr_dist : uint16_t message_id
+    skr_dist : int16_t skr_dist
 ```
 ## UI
 ```mermaid
