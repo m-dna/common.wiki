@@ -44,11 +44,11 @@ classDiagram
             run()
             step()        
         }
-        class get_servor_task{
+        class get_servo_task{
             run()
             step()        
         }
-        class send_servor_task{
+        class send_servo_task{
             run()
             step()
         }
@@ -59,20 +59,20 @@ classDiagram
       serve()
     }
 
-    class get_servor_task_service{
-        hal::servor* servor
+    class get_servo_task_service{
+        hal::servo* servo
         serve()
     }
 
-    class send_servor_task_service{
+    class send_servo_task_service{
         comm::communication* comm
-        hall::servor* servor    
+        hall::servo* servo    
         serve()
     }
     
     get_status_task_service <-- get_status_task
-    get_servor_task_service <-- get_servor_task
-    send_servor_task_service <-- send_servor_task
+    get_servo_task_service <-- get_servo_task
+    send_servo_task_service <-- send_servo_task
 
     namespace hal {
         class zynQ{
@@ -82,7 +82,7 @@ classDiagram
         reset()
         }
 
-         class servor{
+         class servo{
             <<interface>>
         read()
         write()
@@ -98,11 +98,11 @@ classDiagram
         receive()
         }
     }
-    communication --* send_servor_task_service
+    communication --* send_servo_task_service
     zynQ --* get_status_task_service
     
-    servor --* get_servor_task_service
-    servor --* send_servor_task_service    
+    servo --* get_servo_task_service
+    servo --* send_servo_task_service    
 
 ```
 ## GCU
