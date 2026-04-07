@@ -107,6 +107,7 @@ classDiagram
 ```
 ## GCU
 ```mermaid
+
 classDiagram
     namespace c {
         class status_task{
@@ -126,13 +127,24 @@ classDiagram
         }
     }
 
-    class service{
-      comm::communication* ui_comm
+    class status_service{
       comm::communication* subsystem_comm
       hal::hardware* hardware
+      serve()
+      function_check()
+    }
+
+    class command_service{
+      comm::communication* subsystem_comm
+      hal::hardware* hardware
+      serve()
       reboot_gcu()
       reboot_subsystem()
-      function_check()
+    }
+
+    class telemetry_service{
+      comm::communication* ui_comm
+      serve()
       send_status()
     }
 
@@ -153,11 +165,15 @@ classDiagram
         }
     }
     
-    communication --* service
-    hardware --* service
-    service <-- status_task
-    service <-- command_task
-    service <-- telemetry_task
+    communication --* status_service
+    communication --* command_service
+    communication --* telemetry_service
+    hardware --* status_service
+    hardware --* command_service
+    status_service <-- status_task
+    command_service <-- command_task
+    telemetry_service <-- telemetry_task
+
 ```
 ## INS
 ```mermaid
