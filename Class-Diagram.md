@@ -538,7 +538,8 @@ classDiagram
         int16_t roll
     }
     class ins_info {
-        uint16_t message_id  
+        uint16_t message_id
+        CommonParameter com_param
         ins_status status    
         ins_data data        
     }
