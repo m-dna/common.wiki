@@ -169,78 +169,69 @@ classDiagram
 ## INS
 ```mermaid
 classDiagram
-    namespace c {
+    namespace Task {
         class status_task{
-            run()
-            step()        
+            xQueueReceive()        
         }
     }
 
-    class status_task_service{
-      comm::communication* comm
-      hal::zynQ* zynQ
-      serve()
+
+    namespace Application{
+        class status_task_service{
+        comm::communication* comm
+        send_status_report()
+        }
     }
 
-
-
-    namespace hal {
-        class zynQ{
+    namespace Hal {
+        class mcu{
             <<interface>>
-        read()
-        write()
+        get_temperature()
+        get_voltage()
+        get_cpu_usage()
+        get_heap_usage()
         }
     }
     
     communication --* status_task_service
-    zynQ --* status_task_service
     status_task_service <-- status_task
 
-
-
-
-
-    namespace c {
-        class get_imu_task{
-            run()
-            step()        
+    namespace Task {
+        class imu_task{
+            xQueueReceive()    
         }
     }
 
-    class get_imu_task_service{
-      hal::imu* imu
-      serve()
+    namespace Application{
+        class imu_task_service{
+        hal::imu* imu
+        handleEvent()
+        }
     }
 
-
-
-    namespace hal {
+    namespace Hal {
         class imu{
             <<interface>>
-        read()
-        write()
+        read_imu()
         }
     }
 
 
-    imu --* get_imu_task_service
-    get_imu_task_service <-- get_imu_task
-
-    
+    imu --* imu_task_service
+    imu_task_service <-- imu_task
 
 
-
-
-    namespace c {
-        class send_imu_task{
-            run()
-            step()        
+    namespace Task {
+        class mcu_task{
+            xQueueReceive()      
         }
     }
 
-    class send_imu_task_service{
-      comm::communication* comm
-      serve()
+    namespace Application{
+        class mcu_task_service{
+        hal::zynQ* zynQ
+        handleEvent()
+        }
     }
 
     namespace comm {
@@ -252,11 +243,8 @@ classDiagram
         }
     }
 
-    communication --* send_imu_task_service
-    send_imu_task_service <-- send_imu_task
-    
-
-   
+    mcu_task_service <-- mcu_task
+    mcu --* mcu_task_service
 ```
 ## SKR
 ```mermaid
