@@ -40,39 +40,39 @@ classDiagram
 ```mermaid
 classDiagram
     namespace c {
-        class get_status_task{
+        class status_task{
             run()
             step()        
         }
-        class get_servo_task{
+        class inspect_task{
             run()
             step()        
         }
-        class send_servo_task{
+        class reboot_task{
             run()
             step()
         }
     }
 
-    class get_status_task_service{
+    class status_service{
       hal::zynQ* zynQ
       serve()
     }
 
-    class get_servo_task_service{
+    class inspect_service{
         hal::servo* servo
         serve()
     }
 
-    class send_servo_task_service{
+    class reboot_service{
         comm::communication* comm
         hall::servo* servo    
         serve()
     }
     
-    get_status_task_service <-- get_status_task
-    get_servo_task_service <-- get_servo_task
-    send_servo_task_service <-- send_servo_task
+    status_service <-- status_task
+    inspect_service <-- inspect_task
+    reboot_service <-- reboot_task
 
     namespace hal {
         class zynQ{
@@ -98,12 +98,15 @@ classDiagram
         receive()
         }
     }
-    communication --* send_servo_task_service
-    zynQ --* get_status_task_service
-    
-    servo --* get_servo_task_service
-    servo --* send_servo_task_service    
 
+    communication --o status_task
+    communication --o inspect_task
+    communication --o status_service
+    communication --o inspect_service
+    communication --o reboot_task
+    zynQ --* status_service
+    
+    
 ```
 ## GCU
 ```mermaid
