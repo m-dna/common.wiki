@@ -208,7 +208,7 @@ classDiagram
     namespace Application{
         class imu_task_service{
         hal::imu* imu
-        handleEvent()
+        get_data()
         }
     }
 
@@ -232,8 +232,8 @@ classDiagram
 
     namespace Application{
         class mcu_task_service{
-        hal::zynQ* zynQ
-        handleEvent()
+        hal::mcu* mcu
+        get_params()
         }
     }
 
