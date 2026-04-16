@@ -1,7 +1,33 @@
 # UC-1
+```mermaid
+sequenceDiagram
+    participant g@{"type" : "control"} as GCU
+    participant I as INS
+    participant s as SKR
+    
+
+    
+    
+    loop Every 10ms
+        I->>+g: detect(위도, 경도, 고도, roll, pitch, yaw)
+    end
+
+    loop Every 120ms
+        s->>+g: detect(거리오차)
+    end
+```
 
 # UC-2
-
+```mermaid
+sequenceDiagram
+    participant g@{"type" : "control"} as GCU
+    participant a as ACT
+    
+    
+    loop Every 1000ms
+        g->>+a: move (angle)
+    end
+```
 # UC-3
 ```mermaid
 sequenceDiagram
