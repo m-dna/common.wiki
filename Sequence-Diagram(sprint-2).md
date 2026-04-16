@@ -1,4 +1,4 @@
-# UC-1
+# UC-2-1
 ```mermaid
 sequenceDiagram
     participant g@{"type" : "control"} as GCU
@@ -17,7 +17,7 @@ sequenceDiagram
     end
 ```
 
-# UC-2
+# UC-2-2
 ```mermaid
 sequenceDiagram
     participant g@{"type" : "control"} as GCU
@@ -28,7 +28,7 @@ sequenceDiagram
         g->>+a: move (angle)
     end
 ```
-# UC-3
+# UC-2-3
 ```mermaid
 sequenceDiagram
     participant u@{"type" : "control"} as UI
@@ -44,7 +44,7 @@ sequenceDiagram
     u->>u: 결과창 표시
 ```
 
-# UC-4
+# UC-2-4
 ```mermaid
 sequenceDiagram
     participant u@{"type" : "control"} as UI
