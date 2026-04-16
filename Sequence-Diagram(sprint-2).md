@@ -1,8 +1,8 @@
-# UC1
+# UC-1
 
-# UC2
+# UC-2
 
-# UC3
+# UC-3
 ```mermaid
 sequenceDiagram
     participant u@{"type" : "control"} as UI
@@ -18,4 +18,4 @@ sequenceDiagram
     u->>u: 결과창 표시
 ```
 
-# UC4
+# UC-4
