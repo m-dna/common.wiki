@@ -1,4 +1,4 @@
-# UC-01 : 사용자는 부체계의 성능(통신)과 정보를 주기적으로 확인할 수 있다.
+# UC-1-1
 ```mermaid
 sequenceDiagram
     participant u@{"type" : "control"} as UI
@@ -16,7 +16,7 @@ sequenceDiagram
 
 ```
 
-# UC-02 : 사용자는 유도조종장치의 기능을 점검할 수 있다.
+# UC-1-2
 ```mermaid
 sequenceDiagram
     participant u@{"type" : "control"} as UI
@@ -59,7 +59,7 @@ sequenceDiagram
     g-->>-u: 기능점검 응답
 ```
 
-# UC-03 : 사용자는 유도조종장치 및 부체계를 재부팅할 수 있다.
+# UC-1-3
 ```mermaid
 sequenceDiagram
     participant u@{"type" : "control"} as UI
