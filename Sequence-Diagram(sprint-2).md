@@ -1,0 +1,21 @@
+# UC1
+
+# UC2
+
+# UC3
+```mermaid
+sequenceDiagram
+    participant u@{"type" : "control"} as UI
+    participant g as GCU
+    u->>g: 현재위치 초기화
+    loop Every Ns
+        u->>u: 타겟 이동
+        u->>+g: 알고리즘에 필요한 파라미터
+        g-->>g: 항법 알고리즘
+        g-->>-u: 6dof 응답
+        u->>u: 화면 표시
+    end
+    u->>u: 결과창 표시
+```
+
+# UC4
