@@ -34,7 +34,7 @@ sequenceDiagram
     participant u@{"type" : "control"} as UI
     participant g as GCU
     u->>g: 현재위치 초기화
-    loop Every Ns
+    loop Every Nms
         u->>u: 타겟 이동
         u->>+g: 알고리즘에 필요한 파라미터
         g-->>g: 항법 알고리즘
@@ -50,7 +50,7 @@ sequenceDiagram
     participant u@{"type" : "control"} as UI
     participant g as GCU
     u->>g: 현재위치 초기화
-    loop Every Ns
+    loop Every Nms
         u->>u: 타겟 이동
         u->>+g: 알고리즘에 필요한 파라미터
         g-->>g: 항법 알고리즘
