@@ -13,7 +13,7 @@ sequenceDiagram
     end
 
     loop Every 120ms
-        s->>+g: detect(거리오차)
+        s->>+g: detect(방위각(yaw), 고각(pitch))
     end
 ```
 
