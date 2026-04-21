@@ -33,7 +33,6 @@ sequenceDiagram
 sequenceDiagram
     participant u@{"type" : "control"} as UI
     participant g as GCU
-    u->>g: 현재위치 초기화
     loop Every 10ms
         u->>u: 타겟 이동
         u->>+g: 목표 LOS
@@ -49,7 +48,6 @@ sequenceDiagram
 sequenceDiagram
     participant u@{"type" : "control"} as UI
     participant g as GCU
-    u->>g: 현재위치 초기화
     loop Every Nms
         u->>u: 타겟 이동
         u->>+g: 목표 LOS
@@ -66,7 +64,6 @@ sequenceDiagram
 sequenceDiagram
     participant u@{"type" : "control"} as UI
     participant g as GCU
-    u->>g: 현재위치 초기화
     loop Every Nms
         u->>u: 타겟 이동
         u->>+g: IR 각도측정
